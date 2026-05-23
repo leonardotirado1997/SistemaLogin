@@ -28,8 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errors[] = 'Informe um e-mail válido.';
         }
-        if (strlen($senha) < 8) {
-            $errors[] = 'A senha deve ter no mínimo 8 caracteres.';
+        if (!password_meets_policy($senha)) {
+            $errors[] = 'A senha deve ter no mínimo 8 caracteres, uma letra maiúscula, um número e um caractere especial.';
         }
         if ($senha !== $senha2) {
             $errors[] = 'As senhas não coincidem.';
@@ -99,7 +99,7 @@ require __DIR__ . '/inc/header.php';
             <div class="field">
                 <label for="senha">Senha</label>
                 <input type="password" id="senha" name="senha" autocomplete="new-password"
-                       required minlength="8" maxlength="128" placeholder="Mínimo 8 caracteres">
+                       required minlength="8" maxlength="128" placeholder="Maiúscula, número e símbolo">
                 <span class="field__hint" data-error-for="senha"></span>
             </div>
 

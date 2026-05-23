@@ -21,6 +21,13 @@
         return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
     }
 
+    function isStrongPassword(value) {
+        return value.length >= 8
+            && /[A-Z]/.test(value)
+            && /\d/.test(value)
+            && /[^A-Za-z0-9]/.test(value);
+    }
+
     function bindLogin(form) {
         var email = form.querySelector("#email");
         var senha = form.querySelector("#senha");
@@ -76,8 +83,8 @@
                 setError(email, "E-mail inválido.");
                 ok = false;
             }
-            if (!senha.value || senha.value.length < 8) {
-                setError(senha, "Mínimo 8 caracteres.");
+            if (!isStrongPassword(senha.value)) {
+                setError(senha, "Mín. 8 caracteres, maiúscula, número e símbolo.");
                 ok = false;
             }
             if (senha2.value !== senha.value) {

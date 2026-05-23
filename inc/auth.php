@@ -36,6 +36,14 @@ function logout_user(): void
     session_destroy();
 }
 
+function password_meets_policy(string $senha): bool
+{
+    return strlen($senha) >= 8
+        && preg_match('/[A-Z]/', $senha) === 1
+        && preg_match('/\d/', $senha) === 1
+        && preg_match('/[^A-Za-z0-9]/', $senha) === 1;
+}
+
 function find_user_by_email(string $email): ?array
 {
     $email = mb_strtolower(trim($email), 'UTF-8');
@@ -47,6 +55,9 @@ function find_user_by_email(string $email): ?array
 
 function register_user(string $nome, string $email, string $senha): int
 {
+    if (!password_meets_policy($senha)) {
+        throw new InvalidArgumentException('Senha não atende aos requisitos de segurança.');
+    }
     $email = mb_strtolower(trim($email), 'UTF-8');
     $hash = password_hash($senha, PASSWORD_DEFAULT);
     $stmt = db()->prepare('INSERT INTO users (nome, email, senha) VALUES (?, ?, ?)');
